@@ -11,7 +11,7 @@ class DatasetLoader:
     def __init__(
         self,
         batch_size: int = 16,
-        dataset_root: str = ".",
+        dataset_root: str = "./dataset_zadanie3_A",
         num_frames: int = 16,
         num_workers: int = 8,
         seed: int = 42,
