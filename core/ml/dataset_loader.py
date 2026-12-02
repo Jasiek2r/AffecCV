@@ -11,7 +11,7 @@ class DatasetLoader:
     def __init__(
         self,
         batch_size: int = 8,
-        dataset_root: str = "./dataset_zadanie3_A",
+        dataset_root: str = "/tmp/s193315/dataset_zadanie3_A",
         num_frames: int = 32,
         num_workers: int = 32,
         seed: int = 42,
@@ -31,7 +31,7 @@ class DatasetLoader:
         train_val_idx, test_idx = next(gss_test.split(df, groups=groups))
 
         train_val_df = df.iloc[train_val_idx].reset_index(drop=True)
-        gss_val = GroupShuffleSplit(n_splits=1, test_size=0.18, random_state=self.seed)
+        gss_val = GroupShuffleSplit(n_splits=1, test_size=0.20, random_state=self.seed)
         train_idx, val_idx = next(gss_val.split(train_val_df, groups=train_val_df["video_id"]))
 
         return (
@@ -65,7 +65,7 @@ class DatasetLoader:
             "num_workers": self.num_workers,
             "pin_memory": True,
             "persistent_workers": self.num_workers > 0,
-            "prefetch_factor": 2 if self.num_workers > 0 else None,
+            "prefetch_factor": 1 if self.num_workers > 0 else None,
         }
 
         train_loader = DataLoader(
