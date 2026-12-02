@@ -1,7 +1,6 @@
+import time
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
-import torchvision.models as models
 from torchvision.transforms import v2
 from tqdm import tqdm
 
@@ -42,6 +41,10 @@ class MlEngine:
         )
         self.scaler = torch.amp.GradScaler("cuda", enabled=self.device.type == "cuda")
 
+    def _sync(self) -> None:
+        if self.device.type == "cuda":
+            torch.cuda.synchronize(self.device)
+
     def _run_epoch(self, loader, epoch_idx: int, is_train: bool = True):
         self.model.train(is_train)
 
@@ -67,7 +70,11 @@ class MlEngine:
                 if is_train:
                     self.optimizer.zero_grad(set_to_none=True)
 
-                with torch.amp.autocast(device_type=self.device.type, dtype=self.amp_dtype, enabled=self.device.type == "cuda"):
+                with torch.amp.autocast(
+                    device_type=self.device.type,
+                    dtype=self.amp_dtype,
+                    enabled=self.device.type == "cuda",
+                ):
                     logits = self.model(x)
                     loss = self.criterion(logits, y)
 
@@ -92,9 +99,22 @@ class MlEngine:
         return avg_loss, avg_acc, steps
 
     def train(self, train_loader, val_loader=None):
-        history = {"train_loss": [], "train_acc": [], "val_loss": [], "val_acc": []}
+        history = {
+            "train_loss": [],
+            "train_acc": [],
+            "val_loss": [],
+            "val_acc": [],
+            "epoch_time_s": [],
+            "total_train_time_s": 0.0,
+        }
+
+        self._sync()
+        train_start = time.perf_counter()
 
         for epoch in range(self.epochs):
+            self._sync()
+            epoch_start = time.perf_counter()
+
             train_loss, train_acc, _ = self._run_epoch(train_loader, epoch, is_train=True)
             history["train_loss"].append(train_loss)
             history["train_acc"].append(train_acc)
@@ -107,7 +127,17 @@ class MlEngine:
                 history["val_acc"].append(val_acc)
                 msg += f" | Val Loss: {val_loss:.4f} | Val Acc: {val_acc:.4f}"
 
+            self._sync()
+            epoch_elapsed = time.perf_counter() - epoch_start
+            history["epoch_time_s"].append(epoch_elapsed)
+            msg += f" | Time: {epoch_elapsed:.2f}s"
+
             print(msg, flush=True)
+
+        self._sync()
+        total_elapsed = time.perf_counter() - train_start
+        history["total_train_time_s"] = total_elapsed
+        print(f"Total training time: {total_elapsed:.2f}s", flush=True)
 
         return history
 
@@ -116,6 +146,10 @@ class MlEngine:
         return val_loss, val_acc
 
     def test(self, test_loader):
+        self._sync()
+        start = time.perf_counter()
         test_loss, test_acc, _ = self._run_epoch(test_loader, epoch_idx=0, is_train=False)
-        print(f"Test Loss: {test_loss:.4f} | Test Acc: {test_acc:.4f}", flush=True)
-        return {"loss": test_loss, "acc": test_acc}
+        self._sync()
+        elapsed = time.perf_counter() - start
+        print(f"Test Loss: {test_loss:.4f} | Test Acc: {test_acc:.4f} | Time: {elapsed:.2f}s", flush=True)
+        return {"loss": test_loss, "acc": test_acc, "time_s": elapsed}
