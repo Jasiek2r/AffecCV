@@ -1,4 +1,4 @@
-from core.ml.dataset.video_clips_dataset import DatasetLoader
+from core.ml.dataset_loader import DatasetLoader
 from core.ml.ml_engine import MlEngine
 from core.ml.model_provider import ModelProvider
 from services.classification_service import ClassificationService
