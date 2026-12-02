@@ -12,7 +12,7 @@ class DatasetLoader:
         self,
         batch_size: int = 4,
         dataset_root: str = "./dataset_zadanie3_A",
-        num_frames: int = 128,
+        num_frames: int = 64,
         num_workers: int = 32,
         seed: int = 42,
     ):
