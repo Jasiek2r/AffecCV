@@ -25,4 +25,5 @@ class Startup:
         self.__entrypoint = service
 
     def run(self):
-        self.__entrypoint.train()
+        self.__entrypoint.run()
+
