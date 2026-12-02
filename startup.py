@@ -9,7 +9,7 @@ class Startup:
     def __init__(self):
         # define global configuration parameters here
         self.num_classes = None
-        self.batch_size = 512
+        self.batch_size = 16
         self.__entrypoint = None
 
     def configure(self):
