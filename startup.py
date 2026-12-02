@@ -10,7 +10,7 @@ class Startup:
         # define global configuration parameters here
         self.num_classes = None
         self.batch_size = 4
-        self.epochs = 30
+        self.epochs = 12
         self.__entrypoint = None
 
     def configure(self):
