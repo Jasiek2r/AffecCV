@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import cv2
 import numpy as np
 import pandas as pd
@@ -15,12 +16,23 @@ class VideoClipsDataset(Dataset):
         label_to_idx: dict[str, int],
         num_frames: int = 16,
         size: tuple[int, int] = (224, 224),
+        cache_in_ram: bool = True,
     ):
         self.df = df.reset_index(drop=True)
         self.clips_dir = Path(clips_dir)
         self.label_to_idx = label_to_idx
         self.num_frames = num_frames
         self.resize = v2.Resize(size, antialias=True)
+        self.cache_in_ram = cache_in_ram
+
+        self._labels: list[torch.Tensor] = [
+            torch.tensor(self.label_to_idx[str(emocja)], dtype=torch.long)
+            for emocja in self.df["emocja"]
+        ]
+        self._cached_frames: list[torch.Tensor] | None = None
+
+        if self.cache_in_ram:
+            self._preload_to_ram()
 
     def __len__(self) -> int:
         return len(self.df)
@@ -66,9 +78,19 @@ class VideoClipsDataset(Dataset):
         tensor = torch.from_numpy(arr).permute(0, 3, 1, 2).contiguous()  # (T, C, H, W), uint8
         return self.resize(tensor)
 
+    def _preload_to_ram(self) -> None:
+        cached: list[torch.Tensor] = []
+        for plik in self.df["plik"]:
+            video_path = self.clips_dir / str(plik)
+            cached.append(self._read_sampled_frames(video_path))
+        self._cached_frames = cached
+
     def __getitem__(self, idx: int):
+        label = self._labels[idx]
+        if self._cached_frames is not None:
+            return self._cached_frames[idx], label
+
         row = self.df.iloc[idx]
         video_path = self.clips_dir / str(row["plik"])
         frames = self._read_sampled_frames(video_path)
-        label = self.label_to_idx[str(row["emocja"])]
-        return frames, torch.tensor(label, dtype=torch.long)
+        return frames, label

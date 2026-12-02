@@ -13,13 +13,15 @@ class DatasetLoader:
         batch_size: int = 8,
         dataset_root: str = "/tmp/s193315/dataset_zadanie3_A",
         num_frames: int = 32,
-        num_workers: int = 32,
+        num_workers: int = 4,
+        cache_in_ram: bool = True,
         seed: int = 42,
     ):
         self.batch_size = batch_size
         self.dataset_root = Path(dataset_root)
         self.num_frames = num_frames
         self.num_workers = num_workers
+        self.cache_in_ram = cache_in_ram
         self.seed = seed
 
         self.csv_path = self.dataset_root / "etykiety.csv"
@@ -54,6 +56,7 @@ class DatasetLoader:
             "label_to_idx": label_to_idx,
             "num_frames": self.num_frames,
             "size": (224, 224),
+            "cache_in_ram": self.cache_in_ram,
         }
 
         train_ds = VideoClipsDataset(train_df, **ds_kwargs)
@@ -65,7 +68,7 @@ class DatasetLoader:
             "num_workers": self.num_workers,
             "pin_memory": True,
             "persistent_workers": self.num_workers > 0,
-            "prefetch_factor": 1 if self.num_workers > 0 else None,
+            "prefetch_factor": 2 if self.num_workers > 0 else None,
         }
 
         train_loader = DataLoader(
