@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e17348a-dd68-4a08-8c86-9c0dc8a2645d" name="Changes" comment="fix: remove unnecessary params">
+    <list default="true" id="7e17348a-dd68-4a08-8c86-9c0dc8a2645d" name="Changes" comment="fix: optimize data loading">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/core/ml/dataset_loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/ml/dataset_loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/startup.py" beforeDir="false" afterPath="$PROJECT_DIR$/startup.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -115,7 +114,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796237703197</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="fix: optimize data loading">
+      <option name="closed" value="true" />
+      <created>1796237861739</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1796237861739</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -136,6 +143,7 @@
     <MESSAGE value="chore: add some prints in service" />
     <MESSAGE value="fix: fix the import path of DatasetLoader" />
     <MESSAGE value="fix: remove unnecessary params" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix: remove unnecessary params" />
+    <MESSAGE value="fix: optimize data loading" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix: optimize data loading" />
   </component>
 </project>

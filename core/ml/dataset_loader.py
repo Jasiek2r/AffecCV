@@ -10,9 +10,9 @@ from core.ml.dataset.video_clips_dataset import VideoClipsDataset
 class DatasetLoader:
     def __init__(
         self,
-        batch_size: int = 2,
+        batch_size: int = 4,
         dataset_root: str = "./dataset_zadanie3_A",
-        num_frames: int = 16,
+        num_frames: int = 128,
         num_workers: int = 32,
         seed: int = 42,
     ):
