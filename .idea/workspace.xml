@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e17348a-dd68-4a08-8c86-9c0dc8a2645d" name="Changes" comment="fix: change prefetch factor to 1 and use tmp dataset">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/ml/dataset/video_clips_dataset.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/ml/dataset/video_clips_dataset.py" afterDir="false" />
-    </list>
+    <list default="true" id="7e17348a-dd68-4a08-8c86-9c0dc8a2645d" name="Changes" comment="chore: prefetch videos" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -154,7 +151,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796238966406</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="chore: prefetch videos">
+      <option name="closed" value="true" />
+      <created>1796239270891</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1796239270891</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -178,6 +183,7 @@
     <MESSAGE value="fix: optimize data loading" />
     <MESSAGE value="fix: shorten the number of frames" />
     <MESSAGE value="fix: change prefetch factor to 1 and use tmp dataset" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix: change prefetch factor to 1 and use tmp dataset" />
+    <MESSAGE value="chore: prefetch videos" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore: prefetch videos" />
   </component>
 </project>

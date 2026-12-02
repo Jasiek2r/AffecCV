@@ -6,6 +6,7 @@ import pandas as pd
 import torch
 from torch.utils.data import Dataset
 from torchvision.transforms import v2
+from tqdm import tqdm
 
 
 class VideoClipsDataset(Dataset):
@@ -17,6 +18,7 @@ class VideoClipsDataset(Dataset):
         num_frames: int = 16,
         size: tuple[int, int] = (224, 224),
         cache_in_ram: bool = True,
+        split_name: str = "clips",
     ):
         self.df = df.reset_index(drop=True)
         self.clips_dir = Path(clips_dir)
@@ -24,6 +26,7 @@ class VideoClipsDataset(Dataset):
         self.num_frames = num_frames
         self.resize = v2.Resize(size, antialias=True)
         self.cache_in_ram = cache_in_ram
+        self.split_name = split_name
 
         self._labels: list[torch.Tensor] = [
             torch.tensor(self.label_to_idx[str(emocja)], dtype=torch.long)
@@ -80,7 +83,12 @@ class VideoClipsDataset(Dataset):
 
     def _preload_to_ram(self) -> None:
         cached: list[torch.Tensor] = []
-        for plik in self.df["plik"]:
+        pbar = tqdm(
+            self.df["plik"],
+            desc=f"Preloading ({self.split_name})",
+            ncols=120,
+        )
+        for plik in pbar:
             video_path = self.clips_dir / str(plik)
             cached.append(self._read_sampled_frames(video_path))
         self._cached_frames = cached
