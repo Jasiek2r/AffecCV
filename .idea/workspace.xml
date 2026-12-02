@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e17348a-dd68-4a08-8c86-9c0dc8a2645d" name="Changes" comment="chore: prefetch videos" />
+    <list default="true" id="7e17348a-dd68-4a08-8c86-9c0dc8a2645d" name="Changes" comment="chore: tqdm for preload">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/startup.py" beforeDir="false" afterPath="$PROJECT_DIR$/startup.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -159,7 +162,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796239270891</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="chore: tqdm for preload">
+      <option name="closed" value="true" />
+      <created>1796239361464</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1796239361464</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -184,6 +195,7 @@
     <MESSAGE value="fix: shorten the number of frames" />
     <MESSAGE value="fix: change prefetch factor to 1 and use tmp dataset" />
     <MESSAGE value="chore: prefetch videos" />
-    <option name="LAST_COMMIT_MESSAGE" value="chore: prefetch videos" />
+    <MESSAGE value="chore: tqdm for preload" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore: tqdm for preload" />
   </component>
 </project>
