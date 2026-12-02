@@ -3,9 +3,9 @@ class ClassificationService:
         self.engine = engine
         self.dataset_loader = dataset_loader
 
-    def run(self, mode: str = "train"):
+    def run(self):
         print("Loading dataset")
-        train_loader, val_loader, test_loader = self.dataset_loader.load(mode=mode)
+        train_loader, val_loader, test_loader = self.dataset_loader.load()
         print("Dataset loaded")
         history = self.engine.train(train_loader, val_loader)
         test_metrics = self.engine.test(test_loader) if test_loader is not None else None
