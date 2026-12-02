@@ -18,6 +18,7 @@ class Startup:
         map_emotions = MapEmotions()
         self.num_classes = map_emotions.count()
         engine = MlEngine(
+            epochs=self.epochs,
             num_classes=self.num_classes,
             batch_size=self.batch_size
         )
